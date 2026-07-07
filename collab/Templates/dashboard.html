@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Welcome to EditSync, {{ user.username }}!</h1>
+    <p>Manage your files, collaborate in real-time, and stay productive.</p>
+</div>
+
+<div class="container my-5">
+    <!-- Upload Section -->
+    <form method="post" enctype="multipart/form-data" class="upload-section mb-5">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload File</button>
+    </form>
+
+    <!-- Recent Files Section -->
+    <h3 class="mb-4 text-center" style="font-weight: 700; color: #4635d9;">Your Recent Files</h3>
+    <div class="row g-4">
+        {% for file in recent_files %}
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ file.name }}</h5>
+                    <p class="text-muted">Uploaded on: {{ file.upload_date }}</p>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ file.file.url }}" class="btn btn-sm btn-primary">View</a>
+                        <a href="{{ file.file.url }}" download class="btn btn-sm btn-secondary">Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No files uploaded yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

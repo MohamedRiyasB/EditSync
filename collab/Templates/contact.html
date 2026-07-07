@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - EditSync{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-header {
+        background: linear-gradient(135deg, #4a90e2, #007bff);
+        color: #fff;
+        text-align: center;
+        padding: 3rem 1rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .contact-header p {
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .contact-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .contact-column {
+        flex: 1;
+        min-width: 320px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        background-color: #fff;
+    }
+
+    .contact-form-section h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #007bff;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-form-section .form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        padding: 0.75rem;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact-form-section .btn-primary {
+        background-color: #007bff;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .contact-form-section .btn-primary:hover {
+        background-color: #0056b3;
+        transform: scale(1.05);
+    }
+
+    .interactive-info h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #4a90e2;
+        margin-bottom: 1rem;
+    }
+
+    .interactive-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .interactive-info ul li {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .interactive-info ul li i {
+        color: #4a90e2;
+        font-size: 1.5rem;
+        margin-right: 0.8rem;
+    }
+
+    .interactive-info .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+    }
+
+    .interactive-info .stats div {
+        text-align: center;
+    }
+
+    .interactive-info .stats h4 {
+        font-size: 2rem;
+        color: #007bff;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .interactive-info .stats p {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    #map {
+        width: 100%;
+        height: 300px;
+        margin-top: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-header">
+    <h1>Contact Us</h1>
+    <p>Reach out to us for inquiries, support, or feedback. We're here to help!</p>
+</div>
+
+<div class="container contact-container">
+    <!-- Left Column: Contact Form -->
+    <div class="contact-column">
+        <div class="contact-form-section">
+            <h2>Get in Touch</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Column: Interactive Information -->
+    <div class="contact-column">
+        <div class="interactive-info">
+            <h3>Why Choose EditSync?</h3>
+            <ul>
+                <li><i class="fas fa-users"></i> Seamless real-time collaboration for teams.</li>
+                <li><i class="fas fa-cloud-upload-alt"></i> Secure file storage and easy access anywhere.</li>
+                <li><i class="fas fa-lock"></i> Industry-standard encryption for data safety.</li>
+                <li><i class="fas fa-cogs"></i> Powerful tools for document editing and sharing.</li>
+            </ul>
+
+            <div class="stats">
+                <div>
+                    <h4>10k+</h4>
+                    <p>Active Users</p>
+                </div>
+                <div>
+                    <h4>5M+</h4>
+                    <p>Files Managed</p>
+                </div>
+                <div>
+                    <h4>99.9%</h4>
+                    <p>Uptime Guarantee</p>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize Mapbox Map
+    mapboxgl.accessToken = 'YOUR_MAPBOX_ACCESS_TOKEN';
+    var map = new mapboxgl.Map({
+        container: 'map', // Container id
+        style: 'mapbox://styles/mapbox/light-v10', // Map style
+        center: [-74.5, 40], // Longitude and latitude
+        zoom: 9 // Zoom level
+    });
+</script>
+{% endblock %}
